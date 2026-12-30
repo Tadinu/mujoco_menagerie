@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="ft">
+    <visual>
+        <!-- <rgba haze=".3 .3 .3 1"/> -->
+        <map force="0.1" zfar="30"/>
+        <headlight diffuse="0.5 0.5 0.5" ambient="0.5 0.45 0.4" specular="1 1 1"/>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <!-- <quality shadowsize="4096"/> -->
+        <quality shadowsize="8192"/>
+        <global offwidth="400" offheight="400"/>
+        <scale framelength="0.1" framewidth="0.01" com="0.01"/>
+    </visual>
+
+    <default>
+        <geom contype='1' conaffinity='1' condim='6' margin="0.002" solref=".02 1" solimp=".95 .95 .001"
+              friction="0.3"/>
+        <joint armature="0.04" damping="1" limited="true"/>
+    </default>
+
+    <asset>
+        <mesh name="indy_coupling_ft_sensor" file="assets/indy_coupling_ft_sensor.stl"/>
+        <mesh name="indy_gripper_body" file="assets/indy_gripper_body.stl"/>
+        <mesh name="indy7_gripper_finger1" file="assets/gripper_finger_v2.stl"/>
+        <mesh name="indy7_gripper_finger2" file="assets/gripper_finger_v2_mirror.stl"/>
+        <mesh name="peg" file="assets/peg_square_399.stl" scale="0.0095 0.0095 0.01"/>
+        <mesh name="hole" file="assets/hole_square_400.stl" scale="0.01 0.01 0.01"/>
+    </asset>
+
+    <worldbody>
+        <body name="ft_assembly">
+            <geom type="mesh" mesh="indy_coupling_ft_sensor" rgba="0.584 0.584 0.584 1"/>
+            <body name="gripper_body" pos="0.0 0.0 0.067">
+                <geom type="mesh" mesh="indy_gripper_body" friction="0.3" contype='1'
+                      conaffinity='1' condim='6' solimp="0.99 0.99 0.001" solref="0.001 1"
+                      margin="0.002"/>
+                <body name="gripper_finger1" pos="-0.040 -0.0075 0.061">
+                    <inertial pos="0 0 0" euler="0 0 0" mass="0.01"
+                              diaginertia="0.001 0.001 0.001"/>
+                    <geom type="mesh" mesh="indy7_gripper_finger1" friction="0.3"
+                          contype='1' conaffinity='1' condim='6' solimp="0.99 0.99 0.001"
+                          solref="0.001 1" margin="0.002" rgba="0.129 0.129 0.129 1"/>
+                    <joint axis = "1 0 0" pos="0 0 0" name="jointf1" damping="3" range="-0.03 0.0" type="slide"/>
+                </body>
+                <body name="gripper_finger2" pos="0.040 0.0075 0.061">
+                    <inertial pos="0 0 0" euler="0 0 0" mass="0.01"
+                              diaginertia="0.001 0.001 0.001"/>
+                    <geom type="mesh" mesh="indy7_gripper_finger2" friction="0.3"
+                          contype='1' conaffinity='1' condim='6' solimp="0.99 0.99 0.001"
+                          solref="0.001 1" margin="0.002" rgba="0.129 0.129 0.129 1"/>
+                    <joint axis = "1 0 0" pos="0 0 0" name="jointf2" damping="3" range="0.0 0.03" type="slide"/>
+                </body>
+            </body>
+
+            <site name="ee" type="sphere" size="0.004" pos="0.0 0 0.209"
+                  euler="0 0 0" rgba="1 0 0 1.00"/>
+            <!--
+            <body name = "peg" pos = "0.0 0.0 0.0">
+                <joint axis="1 0 0" pos="0 0 0.200" name="slip" range="-3.14 3.14" damping="1" type="hinge"/>
+                <joint axis="0 0 1" pos="0 0 0.200" name="slip2" range="-0.03 0.03" damping="50" type="slide"/>
+                <geom name="peg_pole" pos="0.0 0.0 0.220" type="cylinder" size="0.015 0.05" contype="1" euler="0 0 0" conaffinity="1" condim = "3" rgba="0.6 0.6 0.0 1" friction="0.3" solimp="0.99 0.99 0.001" solref="0.001 1"/>
+                <geom name="peg_geom" pos="0.0 0.0 0.270" type="mesh" mesh="peg" contype='1' conaffinity='1' condim='6' solimp="0.99 0.99 0.001" solref="0.001 1" margin="0.002" rgba="0.6 0.6 0.0 1"/>
+                <inertial pos = "0 0 0" euler = "0 0 0" mass = "0.01" diaginertia="0.0015 0.0015 0.0015"/>
+                <site name="ee" type="sphere" size="0.05" pos="0.0 0 0.270" euler="0 0 0" rgba="1 0 0 1.00"/>
+            </body>
+            -->
+        </body>
+    </worldbody>
+
+    <actuator>
+        <position ctrllimited="true" ctrlrange="-0.03 0" joint="jointf1" kp="20000" name="actf1"/>
+        <position ctrllimited="true" ctrlrange="0.0 0.03" joint="jointf2" kp="20000" name="actf2"/>
+    </actuator>
+</mujoco>

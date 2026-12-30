@@ -1,0 +1,87 @@
+<mujoco model="colorized_cube">
+    <compiler angle="radian"/>
+    <asset>
+        <material name="mat_coral" rgba="0.95 0.36 0.42 0.82" specular="0.6" shininess="0.8"/>
+        <material name="mat_emerald" rgba="0.22 0.80 0.45 0.82" specular="0.6" shininess="0.8"/>
+        <material name="mat_cobalt" rgba="0.25 0.52 0.96 0.82" specular="0.6" shininess="0.8"/>
+        <material name="mat_amber" rgba="0.98 0.74 0.22 0.82" specular="0.6" shininess="0.8"/>
+        <material name="mat_violet" rgba="0.65 0.38 0.95 0.82" specular="0.6" shininess="0.8"/>
+        <material name="mat_magenta" rgba="0.96 0.38 0.78 0.82" specular="0.6" shininess="0.8"/>
+
+        <!-- Frosted dark-slate inner core for depth and contrast -->
+        <material name="mat_core" rgba="0.055 0.057 0.22 0.45" specular="0.2" shininess="0.3"/>
+        <material name="mat_black" rgba="0.2 0.2 0.2 1"/>
+    </asset>
+
+    <default>
+        <!-- constraint stiffness -->
+        <geom solimp="0.99 0.999 0.01 0.001 1" solref="0.001 1" friction=".2"/>
+
+        <!-- geom class defaults -->
+        <default class="visual">
+            <geom group="1" contype="0" conaffinity="0" density="0"/>
+            <default class="black_visual">
+                <geom material="mat_black"/>
+            </default>
+        </default>
+        <default class="cube">
+            <geom friction="0.3 0.05 0.01"/>
+        </default>
+    </default>
+
+    <worldbody>
+        <body name="cube" pos="-0.1 -0.1 0.3" quat="1 0 0 0">
+            <!--<freejoint name="cube_freejoint"/>-->
+            <geom name="cube" type="box" size=".05 .05 .05" mass="1" class="cube"/>
+            <!-- trace for visualization -->
+            <site name="trace_cube" size="0.01"/>
+
+            <!-- 6 visual-only face plates -->
+            <geom name="cube_visual_face_1" type="box" size="0.001 .05 .05" pos=".05 0 0" material="mat_coral"
+                  class="visual"/>
+            <geom name="cube_visual_face_2" type="box" size="0.001 .05 .05" pos="-.05 0 0" material="mat_emerald"
+                  class="visual"/>
+            <geom name="cube_visual_face_3" type="box" size=".05 0.001 .05" pos="0 .05 0" material="mat_cobalt"
+                  class="visual"/>
+            <geom name="cube_visual_face_4" type="box" size=".05 0.001 .05" pos="0 -.05 0" material="mat_amber"
+                  class="visual"/>
+            <geom name="cube_visual_face_5" type="box" size=".05 .05 0.001" pos="0 0 .05" material="mat_violet"
+                  class="visual"/>
+            <geom name="cube_visual_face_6" type="box" size=".05 .05 0.001" pos="0 0 -.05" material="mat_magenta"
+                  class="visual"/>
+
+            <!-- face 1 -->
+            <geom name="cube_visual_face_1_1" pos="0.05 0.0 0.0" size="0.005" class="black_visual" type="sphere"/>
+
+            <!-- face 2 -->
+            <geom name="cube_visual_face_2_1" pos="-0.05 -0.01 0.01" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_2_2" pos="-0.05 0.01 -0.01" size="0.005" class="black_visual" type="sphere"/>
+
+            <!-- face 3 -->
+            <geom name="cube_visual_face_3_1" pos="-0.01 0.05 0.01" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_3_2" pos="0.0 0.05 0.0" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_3_3" pos="0.01 0.05 -0.01" size="0.005" class="black_visual" type="sphere"/>
+
+            <!-- face 4 -->
+            <geom name="cube_visual_face_4_1" pos="-0.01 -0.05  0.01" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_4_2" pos="-0.01 -0.05  -0.01" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_4_3" pos="0.01 -0.05 0.01" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_4_4" pos="0.01 -0.05 -0.01" size="0.005" class="black_visual" type="sphere"/>
+
+            <!-- face 5 -->
+            <geom name="cube_visual_face_5_1" pos="-0.01 0.01 0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_5_2" pos="-0.01 -0.01 0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_5_3" pos="0.01 0.01 0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_5_4" pos="0.01 -0.01 0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_5_5" pos="0.0 0.0 0.05" size="0.005" class="black_visual" type="sphere"/>
+
+            <!-- face 6 -->
+            <geom name="cube_visual_face_6_1" pos="0.01 0.015 -0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_6_2" pos="0.01 -0.015 -0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_6_3" pos="0.0 0.015 -0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_6_4" pos="0.0 -0.015 -0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_6_5" pos="-0.01 0.015 -0.05" size="0.005" class="black_visual" type="sphere"/>
+            <geom name="cube_visual_face_6_6" pos="-0.01 -0.015 -0.05" size="0.005" class="black_visual" type="sphere"/>
+        </body>
+    </worldbody>
+</mujoco>

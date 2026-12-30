@@ -1,0 +1,54 @@
+<mujoco model="DefaultScene">
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="60" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <default>
+    <default class="obstacle">
+      <geom contype="0" conaffinity="0" density="0" group="1"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="0 0 1"/>
+    <light pos="0 -0.2 1" dir="0 0.2 -0.8" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+
+    <geom name="obst_1_0" class="obstacle" size=".3" type="sphere" pos="-.5 0.3 0.4"/>
+    <geom name="obst_2_0" class="obstacle" size=".3" type="sphere" pos=".5 0.3 0.4"/>
+
+    <!--
+    <geom name="obst_1_0" class="obstacle" size=".4 .1 .5" type="box" pos="-.5 0.3 0.4"/>
+    <geom name="obst_2_0" class="obstacle" size=".4 .1 .5" type="box" pos=".5 0.3 0.4"/>
+    -->
+
+    <!--
+    <geom name="obst_1_0" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.1"/>
+    <geom name="obst_1_1" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.2"/>
+    <geom name="obst_1_2" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.3"/>
+    <geom name="obst_1_3" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.4"/>
+    <geom name="obst_1_4" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.5"/>
+    <geom name="obst_1_5" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.6"/>
+    <geom name="obst_1_6" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.7"/>
+    <geom name="obst_1_7" class="obstacle" size=".4 .02 .1" type="box" pos="-.5 0.3 0.8"/>
+    <geom name="obst_2_0" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.1"/>
+    <geom name="obst_2_1" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.2"/>
+    <geom name="obst_2_2" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.3"/>
+    <geom name="obst_2_3" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.4"/>
+    <geom name="obst_2_4" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.5"/>
+    <geom name="obst_2_5" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.6"/>
+    <geom name="obst_2_6" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.7"/>
+    <geom name="obst_2_7" class="obstacle" size=".4 .02 .1" type="box" pos=".5 0.3 0.8"/>
+    -->
+  </worldbody>
+</mujoco>

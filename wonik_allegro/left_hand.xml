@@ -1,5 +1,5 @@
 <mujoco model="allegro_left">
-  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <compiler angle="radian" autolimits="true"/>
 
   <option cone="elliptic" impratio="10"/>
 
@@ -110,21 +110,23 @@
     <material name="black" rgba="0.2 0.2 0.2 1"/>
     <material name="white" rgba="0.9 0.9 0.9 1"/>
 
-    <mesh file="base_link_left.stl"/>
-    <mesh file="link_0.0.stl"/>
-    <mesh file="link_1.0.stl"/>
-    <mesh file="link_2.0.stl"/>
-    <mesh file="link_3.0.stl"/>
-    <mesh file="link_3.0_tip.stl"/>
-    <mesh file="link_12.0_left.stl"/>
-    <mesh file="link_13.0.stl"/>
-    <mesh file="link_14.0.stl"/>
-    <mesh file="link_15.0.stl"/>
-    <mesh file="link_15.0_tip.stl"/>
+    <mesh file="assets/base_link_left.stl"/>
+    <mesh file="assets/link_0.0.stl"/>
+    <mesh file="assets/link_1.0.stl"/>
+    <mesh file="assets/link_2.0.stl"/>
+    <mesh file="assets/link_3.0.stl"/>
+    <mesh file="assets/link_3.0_tip.stl"/>
+    <mesh file="assets/link_12.0_left.stl"/>
+    <mesh file="assets/link_13.0.stl"/>
+    <mesh file="assets/link_14.0.stl"/>
+    <mesh file="assets/link_15.0.stl"/>
+    <mesh file="assets/link_15.0_tip.stl"/>
   </asset>
 
   <worldbody>
     <body name="palm" quat="0 1 0 1" childclass="allegro_left">
+      <site name="grasp_site" pos="0.05 0. 0." size="0.01" rgba="1 0 0 1"/>
+      <site name="direction_grasp_site" pos="-0.02 -0.03 -0.07" size="0.01" rgba="0 1 0 1"/>
       <geom quat="1 -1 0 0" class="palm_visual" mesh="base_link_left"/>
       <geom class="palm_collision"/>
       <!-- Ring finger -->
@@ -147,6 +149,7 @@
               <body name="rf_tip">
                 <geom class="fingertip_visual"/>
                 <geom class="fingertip_collision"/>
+                <site name="rf_tip" size="0.001" rgba="1 0 0 1" group="4" pos="0 0 0.03"/>
               </body>
             </body>
           </body>
@@ -172,6 +175,7 @@
               <body name="mf_tip">
                 <geom class="fingertip_visual"/>
                 <geom class="fingertip_collision"/>
+                <site name="mf_tip" size="0.001" rgba="1 0 0 1" group="4" pos="0 0 0.03"/>
               </body>
             </body>
           </body>
@@ -197,6 +201,7 @@
               <body name="ff_tip">
                 <geom class="fingertip_visual"/>
                 <geom class="fingertip_collision"/>
+                <site name="ff_tip" size="0.001" rgba="1 0 0 1" group="4" pos="0 0 0.03"/>
               </body>
             </body>
           </body>
@@ -222,6 +227,7 @@
               <body name="th_tip">
                 <geom class="thumbtip_visual"/>
                 <geom class="thumbtip_collision"/>
+                <site name="th_tip" size="0.001" rgba="1 0 0 1" group="4" pos="0 0 0.045"/>
               </body>
             </body>
           </body>

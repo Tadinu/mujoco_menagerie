@@ -1,11 +1,6 @@
 # KUKA LBR iiwa 14 Description (MJCF)
 
-> [!IMPORTANT]
-> Requires MuJoCo 2.3.3 or later.
-
-## Changelog
-
-See [CHANGELOG.md](./CHANGELOG.md) for a full history of changes.
+Requires MuJoCo 2.3.3 or later.
 
 ## Overview
 
